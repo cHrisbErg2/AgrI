@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AgriAI for Prairie — Farmer-first field intelligence in Saskatchewan</title>
+  <meta name="description" content="An early-stage Saskatchewan engineering and research project developing farmer-controlled tools for soil-moisture observation, water-stress context, and agronomist collaboration.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="#main-content">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 14V4" />
+            <path d="M8 8C5.5 8 3.5 6 3.5 3.5C6 3.5 8 5.5 8 8Z" />
+            <path d="M8 10C10.5 10 12.5 8 12.5 5.5C10 5.5 8 7.5 8 10Z" />
+          </svg>
+        </span>
+        <span>AgriAI for Prairie</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary sections">
+        <a class="nav-link" href="#why-this-project">Why this project</a>
+        <a class="nav-link" href="#investigating">Focus areas</a>
+        <a class="nav-link" href="#principles">Design principles</a>
+        <a class="nav-link" href="#how-it-works">How it works</a>
+        <a class="nav-link" href="#validation">Current stage</a>
+        <a class="nav-link" href="#collaborate">Collaborate</a>
+        <a class="nav-link" href="#evidence">Evidence</a>
+        <a class="nav-link" href="#about-contact">About &amp; contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- SECTION A: HERO -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <span class="overline">Farmer-first field intelligence, developed in Saskatchewan.</span>
+          <div>
+            <span class="stage-banner">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="8" cy="8" r="6" />
+                <path d="M8 5v3l2 1.5" />
+              </svg>
+              <span>Prototype under development · Preparing for field validation · Seeking discovery and research collaborators</span>
+            </span>
+          </div>
+          <h1 id="hero-heading">Better field insight. Farmer-controlled data.</h1>
+          <p class="lead">
+            We are developing accessible tools to help farmers understand changing soil and field conditions, collaborate with their agronomists, and retain control over how their operational data is used.
+          </p>
+          <div class="cta-group">
+            <a class="btn btn-primary" href="mailto:christian.muhirwa@usask.ca?subject=AgrI-For-Prairie%20%E2%80%94%20Research%20or%20Pilot%20Collaboration">
+              Discuss a research or pilot collaboration
+            </a>
+            <a class="btn btn-secondary" href="mailto:christian.muhirwa@usask.ca?subject=AgrI-For-Prairie%20%E2%80%94%20Farming%20Challenge%20or%20Field%20Perspective">
+              Share a farming challenge
+            </a>
+          </div>
+        </div>
+
+        <aside class="concept-card" aria-labelledby="concept-preview-heading">
+          <div class="concept-card-header">
+            <h2 id="concept-preview-heading" class="concept-title">On-farm summary concept</h2>
+            <span class="synthetic-tag">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="12" height="12" rx="2" />
+                <path d="M5 8h6" />
+              </svg>
+              <span>Illustrative concept preview — synthetic example only, not field data</span>
+            </span>
+          </div>
+
+          <div class="concept-panel">
+            <p class="concept-title">1. Plain-language soil-moisture observation</p>
+            <p class="concept-detail">
+              Root-zone moisture at <span class="tabular-nums">15–30 cm</span> has declined steadily over the past seven days following warm, windy conditions. Topsoil readings remain stable after recent light rain.
+            </p>
+          </div>
+
+          <div class="concept-panel">
+            <p class="concept-title">2. Seasonal context note with uncertainty range</p>
+            <p class="concept-detail">
+              Estimated water-stress risk: <strong>Moderate</strong> (confidence band: Low to Moderate; local calibration pending in-field verification). Suggests checking mid-slope and knoll positions during routine scouting.
+            </p>
+          </div>
+
+          <div class="concept-panel">
+            <p class="concept-title">3. Optional farmer-authorized advisor summary</p>
+            <p class="concept-detail">
+              <strong>Sharing state:</strong> Kept on-farm by default. The grower can export a concise seven-day observation summary for their chosen agronomist without transferring raw multi-season archives.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION B: WHY THIS PROJECT -->
+    <section id="why-this-project" class="section" aria-labelledby="why-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="overline">Context and motivation</span>
+          <h2 id="why-heading">Why this project</h2>
+          <p class="lead">
+            Prairie crop production depends on timely observations across variable soils and weather, yet adopting digital tools often introduces new friction around cost, connectivity, and data ownership.
+          </p>
+        </div>
+
+        <div class="card-grid-3">
+          <article class="card">
+            <div>
+              <div class="card-header">
+                <span class="card-number tabular-nums">Need 01</span>
+              </div>
+              <h3>Useful, timely agricultural data</h3>
+              <p>
+                Soil moisture and temperature shift rapidly across Prairie topography during spring snowmelt and mid-summer dry spells. Producers need clear, timely context that connects directly to scouting and field timing.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-header">
+                <span class="card-number tabular-nums">Need 02</span>
+              </div>
+              <h3>Accessible and interoperable tools</h3>
+              <p>
+                Many farms operate mixed equipment fleets and independent agronomy workflows. Field monitoring tools should export clean, standard summaries rather than locking records inside proprietary silos.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-header">
+                <span class="card-number tabular-nums">Need 03</span>
+              </div>
+              <h3>Farmer control and transparency</h3>
+              <p>
+                Farm operational records reflect years of local stewardship and business decisions. Producers deserve clear visibility into what is recorded, how long it is kept, and who can access it.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-header">
+                <span class="card-number tabular-nums">Need 04</span>
+              </div>
+              <h3>Practical operation under rural connectivity constraints</h3>
+              <p>
+                Broadband and cellular coverage remain uneven across rural Canadian field locations. Core logging, validation checks, and farmer summaries must continue working reliably when internet links are intermittent.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-header">
+                <span class="card-number tabular-nums">Need 05</span>
+              </div>
+              <h3>Better use of resources and reduced operational burden</h3>
+              <p>
+                During seeding, spraying, and harvest, nobody has time to babysit fragile electronics or interpret raw telemetry tables. Tools must reduce cognitive and maintenance overhead rather than add to it.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="callout" role="note" aria-labelledby="challenge-distinction-title">
+          <p id="challenge-distinction-title" class="callout-title">Distinguishing sector-wide challenges from our prototype</p>
+          <p class="callout-text">
+            The five needs above reflect documented agricultural data, connectivity, and farm-management challenges across Canada. AgriAI for Prairie is an early-stage engineering prototype investigating practical responses to these needs; it is not yet a field-proven commercial solution.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION C: WHAT WE ARE INVESTIGATING -->
+    <section id="investigating" class="section section-subtle" aria-labelledby="investigating-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="overline">Research and engineering scope</span>
+          <h2 id="investigating-heading">What we are investigating</h2>
+          <p class="lead">
+            Our current work focuses on four practical questions that we want to test alongside Saskatchewan producers, agronomists, and soil researchers.
+          </p>
+        </div>
+
+        <div class="card-grid-2">
+          <article class="card">
+            <div>
+              <div class="card-header">
+                <span class="card-number tabular-nums">Focus 01</span>
+              </div>
+              <h3>Soil-moisture and soil-temperature observations</h3>
+              <p>
+                Evaluating how in-situ root-zone moisture and temperature readings can be collected reliably, checked for sensor drift or dropouts, and organized into readable daily field histories.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-header">
+                <span class="card-number tabular-nums">Focus 02</span>
+              </div>
+              <h3>Interpretable water-stress indicators and anomaly flags</h3>
+              <p>
+                Investigating transparent baseline water-balance indicators that highlight unusual drying trends or measurement anomalies in plain language, always accompanied by explicit uncertainty bounds.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-header">
+                <span class="card-number tabular-nums">Focus 03</span>
+              </div>
+              <h3>Farmer-authorized information sharing with an agronomist</h3>
+              <p>
+                Designing simple, grower-initiated summary exports so a producer can share relevant field observations with a trusted agronomist or research partner while keeping raw records under farm control.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-header">
+                <span class="card-number tabular-nums">Focus 04</span>
+              </div>
+              <h3>Practical deployment with low installation and maintenance burden</h3>
+              <p>
+                Studying enclosure resilience, seasonal placement and removal around field operations, and realistic total cost of ownership under Prairie weather conditions.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="callout" role="note" aria-labelledby="scope-boundary-title">
+          <p id="scope-boundary-title" class="callout-title">Explicit project boundaries</p>
+          <p class="callout-text">
+            Additional nutrient sensing and other applications are longer-term research directions, not established product features. This project does not perform autonomous fertilizer application, irrigation control, grain trading, insurance submission, or regional data brokerage.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION D: FARMER-FIRST DESIGN PRINCIPLES -->
+    <section id="principles" class="section" aria-labelledby="principles-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="overline">Architecture and governance commitments</span>
+          <h2 id="principles-heading">Farmer-first design principles</h2>
+          <p class="lead">
+            Every design choice separates what is already implemented in local prototype software from what is currently being validated and what remains a longer-term design objective.
+          </p>
+        </div>
+
+        <div class="card-grid-3">
+          <article class="card">
+            <div>
+              <div class="card-header">
+                <span class="status-badge status-implemented">
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 8.5l3.2 3.2L13 5" />
+                  </svg>
+                  <span>Implemented in the prototype</span>
+                </span>
+              </div>
+              <h3>Local processing where practical</h3>
+              <p>
+                Core observation validation, baseline water-stress calculations, and daily summaries run locally so essential workflows do not depend on continuous cloud connectivity.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-header">
+                <span class="status-badge status-implemented">
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 8.5l3.2 3.2L13 5" />
+                  </svg>
+                  <span>Implemented in the prototype</span>
+                </span>
+              </div>
+              <h3>Farmer-controlled sharing and retention</h3>
+              <p>
+                Observation histories stay local by default, with configurable retention windows and explicit grower authorization required before any summary is packaged for external sharing.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-header">
+                <span class="status-badge status-validated">
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="8" cy="8" r="5.5" />
+                    <path d="M8 5v3.5l2.5 1.5" />
+                  </svg>
+                  <span>Being validated</span>
+                </span>
+              </div>
+              <h3>Optional participation in collaborative model development</h3>
+              <p>
+                Farms never have to join multi-farm model updates to use core local tools. When collaborative learning is explored in research, participation is strictly opt-in and guarded against degrading local baseline accuracy.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-header">
+                <span class="status-badge status-implemented">
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 8.5l3.2 3.2L13 5" />
+                  </svg>
+                  <span>Implemented in the prototype</span>
+                </span>
+              </div>
+              <h3>Transparent uncertainty and limitations</h3>
+              <p>
+                Every indicator reports its confidence range, missing-data flags, and known calibration assumptions so users can see when a reading requires field verification.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-header">
+                <span class="status-badge status-implemented">
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 8.5l3.2 3.2L13 5" />
+                  </svg>
+                  <span>Implemented in the prototype</span>
+                </span>
+              </div>
+              <h3>Compatibility and exportability</h3>
+              <p>
+                Farmers can export their observation histories and advisor summaries in open, human-readable formats for use in spreadsheets, agronomy consultations, or other farm records.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-header">
+                <span class="status-badge status-objective">
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="8,2 14,8 8,14 2,8" />
+                  </svg>
+                  <span>Longer-term design objective</span>
+                </span>
+              </div>
+              <h3>Human decision authority</h3>
+              <p>
+                The system is designed to complement—never replace—a farmer or agronomist. All agronomic interpretations and operational field decisions remain with human decision-makers.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION E: HOW IT WORKS — PUBLIC ABSTRACTION ONLY -->
+    <section id="how-it-works" class="section section-subtle" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="overline">System overview</span>
+          <h2 id="how-heading">How it works</h2>
+          <p class="lead">
+            A four-stage conceptual workflow keeps day-to-day observation processing close to the farm while making advisor collaboration straightforward when the grower chooses.
+          </p>
+        </div>
+
+        <figure class="flow-figure">
+          <svg class="flow-svg" viewBox="0 0 960 150" role="img" aria-labelledby="flow-diagram-title flow-diagram-desc">
+            <title id="flow-diagram-title">Four-step conceptual data flow from field observations to optional advisor sharing</title>
+            <desc id="flow-diagram-desc">Step 1: Field observations flow into Step 2: On-farm processing, which produces Step 3: Farmer-reviewed insights, leading to Step 4: Optional sharing with the farmer’s chosen advisor.</desc>
+
+            <!-- Step 1 box -->
+            <rect x="10" y="20" width="205" height="110" rx="10" fill="var(--color-bg-subtle)" stroke="var(--color-border-strong)" stroke-width="1.5" />
+            <text x="26" y="52" fill="var(--color-accent-solid)" font-family="var(--font-mono)" font-size="12" font-weight="600">STEP 01</text>
+            <text x="26" y="78" fill="var(--color-text-primary)" font-family="var(--font-sans)" font-size="15" font-weight="600">Field observations</text>
+            <text x="26" y="102" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">In-situ soil moisture &amp; temp</text>
+
+            <!-- Arrow 1 -> 2 -->
+            <path d="M222 75H248" stroke="var(--color-accent-solid)" stroke-width="2" stroke-linecap="round" />
+            <path d="M242 69L250 75L242 81" fill="none" stroke="var(--color-accent-solid)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- Step 2 box -->
+            <rect x="255" y="20" width="205" height="110" rx="10" fill="var(--color-bg-subtle)" stroke="var(--color-border-strong)" stroke-width="1.5" />
+            <text x="271" y="52" fill="var(--color-accent-solid)" font-family="var(--font-mono)" font-size="12" font-weight="600">STEP 02</text>
+            <text x="271" y="78" fill="var(--color-text-primary)" font-family="var(--font-sans)" font-size="15" font-weight="600">On-farm processing</text>
+            <text x="271" y="102" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">Quality checks &amp; retention rules</text>
+
+            <!-- Arrow 2 -> 3 -->
+            <path d="M467 75H493" stroke="var(--color-accent-solid)" stroke-width="2" stroke-linecap="round" />
+            <path d="M487 69L495 75L487 81" fill="none" stroke="var(--color-accent-solid)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- Step 3 box -->
+            <rect x="500" y="20" width="205" height="110" rx="10" fill="var(--color-bg-subtle)" stroke="var(--color-border-strong)" stroke-width="1.5" />
+            <text x="516" y="52" fill="var(--color-accent-solid)" font-family="var(--font-mono)" font-size="12" font-weight="600">STEP 03</text>
+            <text x="516" y="78" fill="var(--color-text-primary)" font-family="var(--font-sans)" font-size="15" font-weight="600">Farmer-reviewed insights</text>
+            <text x="516" y="102" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">Trends, context &amp; uncertainty</text>
+
+            <!-- Arrow 3 -> 4 -->
+            <path d="M712 75H738" stroke="var(--color-accent-solid)" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4" />
+            <path d="M732 69L740 75L732 81" fill="none" stroke="var(--color-accent-solid)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- Step 4 box -->
+            <rect x="745" y="20" width="205" height="110" rx="10" fill="var(--color-bg-subtle)" stroke="var(--color-border-strong)" stroke-width="1.5" />
+            <text x="761" y="52" fill="var(--color-accent-solid)" font-family="var(--font-mono)" font-size="12" font-weight="600">STEP 04 (OPTIONAL)</text>
+            <text x="761" y="76" fill="var(--color-text-primary)" font-family="var(--font-sans)" font-size="14" font-weight="600">Optional sharing with the</text>
+            <text x="761" y="94" fill="var(--color-text-primary)" font-family="var(--font-sans)" font-size="14" font-weight="600">farmer’s chosen advisor</text>
+            <text x="761" y="114" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">Grower-authorized summary</text>
+          </svg>
+
+          <ol class="flow-steps-list">
+            <li class="flow-step-item">
+              <span class="flow-step-label tabular-nums">Step 01</span>
+              <strong>Field observations</strong>
+              <p class="concept-detail">Collects soil-moisture and soil-temperature readings alongside local weather context.</p>
+            </li>
+            <li class="flow-step-item">
+              <span class="flow-step-label tabular-nums">Step 02</span>
+              <strong>On-farm processing</strong>
+              <p class="concept-detail">Applies local quality checks, retention rules, and baseline water-balance calculations.</p>
+            </li>
+            <li class="flow-step-item">
+              <span class="flow-step-label tabular-nums">Step 03</span>
+              <strong>Farmer-reviewed insights</strong>
+              <p class="concept-detail">Presents interpretable trends, anomaly flags, and explicit uncertainty ranges to the producer.</p>
+            </li>
+            <li class="flow-step-item">
+              <span class="flow-step-label tabular-nums">Step 04</span>
+              <strong>Optional sharing with the farmer’s chosen advisor</strong>
+              <p class="concept-detail">Generates a concise summary report only when authorized by the farmer for their agronomist.</p>
+            </li>
+          </ol>
+        </figure>
+
+        <div class="callout" role="note" aria-labelledby="collab-learning-note-title">
+          <p id="collab-learning-note-title" class="callout-title">Note on collaborative model research</p>
+          <p class="callout-text">
+            We are investigating ways for participating farms to benefit from collaborative model improvement without routinely centralizing raw records. Participating in collaborative learning is optional, does not guarantee improvement for every farm, and remains an active research question.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION F: CURRENT STAGE AND VALIDATION -->
+    <section id="validation" class="section" aria-labelledby="validation-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="overline">Transparent project maturity</span>
+          <h2 id="validation-heading">Current stage and validation</h2>
+          <p class="lead">
+            We believe trust starts with honesty about what has been built, what has only been tested in simulation, and what still requires real-world Prairie field trials.
+          </p>
+        </div>
+
+        <div class="table-scroll-region" tabindex="0" role="region" aria-labelledby="validation-heading">
+          <table class="validation-table">
+            <thead>
+              <tr>
+                <th scope="col">Area</th>
+                <th scope="col">Current status</th>
+                <th scope="col">What this means in practice</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Area">Prototype software</td>
+                <td data-label="Current status">
+                  <span class="status-badge status-implemented">
+                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M3 8.5l3.2 3.2L13 5" />
+                    </svg>
+                    <span>Implemented in prototype</span>
+                  </span>
+                </td>
+                <td data-label="What this means in practice">
+                  Local data ingestion, configurable local retention controls, baseline water-stress calculation, anomaly flagging, and farmer-initiated summary export run in local software checks.
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Area">Bench and simulation checks</td>
+                <td data-label="Current status">
+                  <span class="status-badge status-validated">
+                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="8" cy="8" r="5.5" />
+                      <path d="M8 5v3.5l2.5 1.5" />
+                    </svg>
+                    <span>Bench / simulation only</span>
+                  </span>
+                </td>
+                <td data-label="What this means in practice">
+                  Software workflows, synthetic sensor inputs, and simulated multi-site training runs are tested in automated local checks. Simulation results do not represent real-world farm performance.
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Area">Field measurement quality</td>
+                <td data-label="Current status">
+                  <span class="status-badge status-validated">
+                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="8" cy="8" r="5.5" />
+                      <path d="M8 5v3.5l2.5 1.5" />
+                    </svg>
+                    <span>Validation required</span>
+                  </span>
+                </td>
+                <td data-label="What this means in practice">
+                  In-soil sensor calibration, multi-depth placement, and seasonal durability across Saskatchewan soil zones have not yet been field-validated.
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Area">Installation economics</td>
+                <td data-label="Current status">
+                  <span class="status-badge status-validated">
+                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="8" cy="8" r="5.5" />
+                      <path d="M8 5v3.5l2.5 1.5" />
+                    </svg>
+                    <span>Under investigation</span>
+                  </span>
+                </td>
+                <td data-label="What this means in practice">
+                  Total cost of ownership, enclosure durability, battery life under Prairie conditions, and seasonal installation workflow around seeding and harvest require grower discovery and field trials.
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Area">Farmer usefulness and willingness to pay</td>
+                <td data-label="Current status">
+                  <span class="status-badge status-validated">
+                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="8" cy="8" r="5.5" />
+                      <path d="M8 5v3.5l2.5 1.5" />
+                    </svg>
+                    <span>Under investigation</span>
+                  </span>
+                </td>
+                <td data-label="What this means in practice">
+                  Actively conducting discovery conversations with producers and agronomists to learn which indicators save time and support real in-season decisions.
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Area">Collaborative learning</td>
+                <td data-label="Current status">
+                  <span class="status-badge status-objective">
+                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="8,2 14,8 8,14 2,8" />
+                    </svg>
+                    <span>Experimental (simulation only)</span>
+                  </span>
+                </td>
+                <td data-label="What this means in practice">
+                  Investigating optional collaborative model improvement in simulation; field benefit across diverse farms is unverified.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION G: WHO WE WANT TO LEARN FROM -->
+    <section id="collaborate" class="section section-subtle" aria-labelledby="collaborate-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="overline">Discovery and pilot scoping</span>
+          <h2 id="collaborate-heading">Who we want to learn from</h2>
+          <p class="lead">
+            We are looking for candid perspectives from people who work directly with Prairie crops, soils, and farm management decisions.
+          </p>
+        </div>
+
+        <div class="card-grid-3">
+          <article class="card">
+            <div>
+              <h3>Saskatchewan crop producers</h3>
+              <p>
+                Share how you currently track soil moisture, what gets in the way during busy field windows, and what would make an on-farm sensor tool worth installing or ignoring.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3>Independent agronomists and advisors</h3>
+              <p>
+                Tell us which summary formats, depth observations, and seasonal context notes would genuinely help your scouting workflows and client conversations.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3>Soil and crop researchers</h3>
+              <p>
+                Discuss calibration protocols across Saskatchewan soil zones, validation trial design, and methods for quantifying root-zone moisture uncertainty.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3>Producer organizations</h3>
+              <p>
+                Exchange insights on grower-led data governance expectations, interoperability priorities, and practical on-farm research priorities.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3>Potential pilot hosts and commercialization mentors</h3>
+              <p>
+                Help scope small, low-burden validation trials or share guidance on building durable agricultural tools in western Canada.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="callout" role="note" aria-labelledby="discovery-disclaimer-title">
+          <p id="discovery-disclaimer-title" class="callout-title">No implied endorsement or commitment</p>
+          <p class="callout-text">
+            Discovery conversations and technical exchanges are solely for research learning and pilot scoping, with no implied endorsement, acceptance, commercial obligation, or funding.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION H: EVIDENCE AND FURTHER READING -->
+    <section id="evidence" class="section" aria-labelledby="evidence-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="overline">Sector context and public literature</span>
+          <h2 id="evidence-heading">Evidence and further reading</h2>
+          <div class="callout" role="note" aria-labelledby="literature-banner-title">
+            <p id="literature-banner-title" class="callout-title">Context notice on cited literature</p>
+            <p class="callout-text">
+              The publications below document sector-wide agricultural data, connectivity, and productivity context in Canada. They are background literature—not evaluations, endorsements, or validation of AgriAI.
+            </p>
+          </div>
+        </div>
+
+        <ul class="reference-list">
+          <li class="reference-card">
+            <div class="reference-meta tabular-nums">Canadian Federation of Agriculture (CFA) · July 2024 (2024–2025 FPT Roundtable Discussion Paper)</div>
+            <h3>Data as a Foundation for Sustainable Productivity Growth</h3>
+            <p>
+              Examines Canadian farm data adoption (citing <span class="tabular-nums">2022</span> RealAgristudies/FCC survey data), interoperability barriers, privacy governance expectations, and the <span class="tabular-nums">2021</span> Auditor General finding that <span class="tabular-nums">59.5%</span> of rural Canadian households had access to minimum <span class="tabular-nums">50/10 Mbps</span> broadband compared with <span class="tabular-nums">90.9%</span> nationally (and references the OECD-FAO <span class="tabular-nums">2022–2031</span> outlook scenario).
+            </p>
+            <a class="reference-link" href="https://cfa-fca.ca/wp-content/uploads/2026/05/EN-Data-as-a-Foundation-for-Sustainable-Productivity-Growth.pdf" rel="noopener noreferrer">
+              <span>Read the CFA productivity report (PDF)</span>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 11L11 5" />
+                <path d="M6 5h5v5" />
+              </svg>
+            </a>
+          </li>
+
+          <li class="reference-card">
+            <div class="reference-meta tabular-nums">Farm Credit Canada (FCC) · 2025</div>
+            <h3>Agricultural Productivity and Farm Management Research</h3>
+            <p>
+              Documents long-term Canadian agricultural Total Factor Productivity (TFP) trends (slowing from <span class="tabular-nums">2.2%</span> in <span class="tabular-nums">2001–2010</span> to a projected <span class="tabular-nums">1.0%</span> in <span class="tabular-nums">2021–2030</span>) and how acre-level record-keeping supports farm management decisions.
+            </p>
+            <a class="reference-link" href="https://www.fcc-fac.ca/en/about-fcc/media-centre/news-releases/2025/canada-agriculture-productivity" rel="noopener noreferrer">
+              <span>Read the FCC agricultural productivity analysis</span>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 11L11 5" />
+                <path d="M6 5h5v5" />
+              </svg>
+            </a>
+          </li>
+
+          <li class="reference-card">
+            <div class="reference-meta">Agriculture and Agri-Food Canada (AAFC) · Government of Canada reference network</div>
+            <h3>Real-Time In-Situ Soil Monitoring for Agriculture (RISMA) Network</h3>
+            <p>
+              Illustrates scientific standards and instrumentation considerations for in-situ soil moisture and temperature monitoring across Canadian agricultural landscapes.
+            </p>
+            <a class="reference-link" href="https://agriculture.canada.ca/en/agricultural-production/soil-and-land/about-real-time-situ-soil-monitoring-agriculture-network-metadata" rel="noopener noreferrer">
+              <span>Explore the AAFC RISMA network metadata</span>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 11L11 5" />
+                <path d="M6 5h5v5" />
+              </svg>
+            </a>
+          </li>
+
+          <li class="reference-card">
+            <div class="reference-meta">University of Saskatchewan (USask Harvest Repository) · Open institutional research archive</div>
+            <h3>Prairie Soil Moisture and Agricultural Hydrology Research</h3>
+            <p>
+              Provides academic context on Prairie soil water balance, snowmelt infiltration, and regional soil-zone variability in Saskatchewan.
+            </p>
+            <a class="reference-link" href="https://harvest.usask.ca/items/8015c0da-c1df-44a1-8c6c-e1547eda9c8b" rel="noopener noreferrer">
+              <span>View the USask Harvest hydrology study</span>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 11L11 5" />
+                <path d="M6 5h5v5" />
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION I: ABOUT AND CONTACT -->
+    <section id="about-contact" class="section section-subtle" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="overline">Project lead and contact</span>
+          <h2 id="about-heading">About and contact</h2>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Christian Muhirwa</h3>
+            <p>
+              Computer Engineering student, University of Saskatchewan (Saskatoon, SK).
+            </p>
+            <blockquote class="founder-quote">
+              “I bring embedded systems and AI skills; farmers and agronomic researchers help define the right problem and test whether the results are useful.”
+            </blockquote>
+            <p class="concept-detail">
+              <em>Affiliation notice:</em> Reference to the University of Saskatchewan identifies the founder’s academic program only and does not imply institutional endorsement, sponsorship, or official representation.
+            </p>
+            <div class="cta-group">
+              <a class="btn btn-primary" href="mailto:christian.muhirwa@usask.ca?subject=AgrI-For-Prairie%20%E2%80%94%20Research%20or%20Pilot%20Collaboration">
+                Email christian.muhirwa@usask.ca
+              </a>
+              <a class="btn btn-secondary" href="https://github.com/cHrisbErg2" rel="noopener noreferrer">
+                Visit GitHub profile (@cHrisbErg2)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>AgriAI for Prairie</strong> · Developed in Saskatoon, Saskatchewan · Public project overview (<time datetime="2026">2026</time>)
+      </p>
+      <ul class="footer-links">
+        <li><a href="mailto:christian.muhirwa@usask.ca">Email project lead</a></li>
+        <li><a href="https://github.com/cHrisbErg2" rel="noopener noreferrer">GitHub (@cHrisbErg2)</a></li>
+        <li><a href="#main-content">Back to top</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
