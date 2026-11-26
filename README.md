@@ -1,8 +1,8 @@
 # AgrI
 
-**Farmer-first field intelligence, co-designed in Saskatchewan.**
+**Farmer-first field intelligence for Prairie producers, starting in Saskatchewan.**
 
-This repository contains the public project overview website for **AgrI** (`https://chrisberg2.github.io/AgrI/`). We are co-designing accessible tools to help Saskatchewan producers understand changing soil and field conditions, collaborate with trusted agronomists, and retain full control over how operational farm data is stored and shared.
+This repository contains the public project overview website for **AgrI** (`https://chrisberg2.github.io/AgrI/`). We are co-designing accessible tools to help Prairie producers—starting with initial field discovery in Saskatchewan—understand changing soil and field conditions, collaborate with trusted agronomists, and retain full control over how operational farm data is stored and shared.
 
 ## Project stage
 

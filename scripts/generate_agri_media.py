@@ -64,6 +64,33 @@ class StillSpec:
     aspect_ratio: str
     target_max_width: int
     prompt: str
+    model_override: str | None = None
+
+
+ECOSYSTEM_SPEC = StillSpec(
+    stem="pipeline-field-ecosystem",
+    aspect_ratio="16:9",
+    target_max_width=1920,
+    model_override="gemini-3-pro-image",
+    prompt=(
+        "Clean, modern architectural isometric editorial diagram on a crisp Prairie White (#FAFDF9) background, "
+        "styled strictly in Saskatchewan Forest Green (#075E20), Canola Gold (#FDD401), soft sage, and warm soil tones, "
+        "depicting an end-to-end Prairie agricultural field-to-farmer ecosystem with NO text anywhere. "
+        "LOWER HALF: A wide angled isometric diamond farm parcel with golden-yellow blooming canola and lush green "
+        "spring wheat across gentle rolling knolls and hollows, bordered by neat green shelterbelt trees along the edges. "
+        "Five bright Canola Gold (#FDD401) field sensing units on slim posts are spaced across the field knolls and hollows, "
+        "connected to one another in a clean mesh by crisp dashed Forest Green wireless lines leading up to a slender "
+        "isometric wireless access relay tower at the upper-right corner of the field. "
+        "UPPER HALF: Clean bidirectional dashed lines connect the relay tower to an isometric Forest Green (#075E20) "
+        "farmyard gateway box on the upper right, then across to a clean local database server cylinder/tower and a "
+        "minimalist cloud connectivity bridge at top center, linking down to a sleek desktop monitor and smartphone "
+        "showing simple abstract green and gold moisture curve bars (no readable characters), and across to minimalist "
+        "flat-isometric farmer and agronomist avatar icons on the upper left. "
+        "Balanced whitespace, crisp vector-clean geometry, zero clutter. "
+        "CRITICAL: Strictly ZERO text labels, ZERO words, ZERO letters, ZERO numbers, ZERO gibberish characters, "
+        "ZERO logos, ZERO watermarks, and ZERO hardware brand markings anywhere in the image."
+    ),
+)
 
 
 STILL_SPECS: list[StillSpec] = [
@@ -210,13 +237,18 @@ def save_optimized_still(raw_bytes: bytes, spec: StillSpec) -> dict[str, Any]:
     }
 
 
-def generate_stills(client: genai.Client, image_model: str) -> list[dict[str, Any]]:
-    """Generate all 4 documentary stills using the Interactions API."""
+def generate_stills(
+    client: genai.Client,
+    image_model: str,
+    specs: list[StillSpec] | None = None,
+) -> list[dict[str, Any]]:
+    """Generate documentary stills and conceptual visuals using the Interactions API."""
     results: list[dict[str, Any]] = []
-    for spec in STILL_SPECS:
-        print(f"[image] Generating {spec.stem} ({spec.aspect_ratio}, 2K) via {image_model}...")
+    for spec in (specs if specs is not None else [*STILL_SPECS, ECOSYSTEM_SPEC]):
+        chosen_model = spec.model_override or image_model
+        print(f"[image] Generating {spec.stem} ({spec.aspect_ratio}, 2K) via {chosen_model}...")
         interaction = client.interactions.create(
-            model=image_model,
+            model=chosen_model,
             input=spec.prompt,
             response_format={
                 "type": "image",
@@ -618,6 +650,8 @@ def run_pipeline(args: argparse.Namespace) -> None:
 
         if run_all or "images" in steps:
             generate_stills(client_v1, args.image_model)
+        elif "ecosystem" in steps:
+            generate_stills(client_v1, args.image_model, specs=[ECOSYSTEM_SPEC])
 
         canola_raw = work_dir / "raw_loop_canola_wind.mp4"
         loam_raw = work_dir / "raw_loop_morning_loam.mp4"
@@ -670,14 +704,10 @@ def run_pipeline(args: argparse.Namespace) -> None:
 
         if run_all or "audio" in steps:
             src_wind = canola_raw if canola_raw.is_file() else canola_mp4
-            src_rain = loam_raw if loam_raw.is_file() else loam_mp4
             wind_mp3 = AUDIO_DIR / "prairie-dawn-wind.mp3"
-            rain_mp3 = AUDIO_DIR / "prairie-gentle-rain.mp3"
 
             wind_meta = extract_loop_audio_stem(ffmpeg_exe, src_wind, wind_mp3, work_dir)
             print(f"[audio] Saved {wind_mp3.name}: {wind_meta['duration_s']}s, {wind_meta['bytes']} B")
-            rain_meta = extract_loop_audio_stem(ffmpeg_exe, src_rain, rain_mp3, work_dir)
-            print(f"[audio] Saved {rain_mp3.name}: {rain_meta['duration_s']}s, {rain_meta['bytes']} B")
 
         if run_all or "audit" in steps:
             targets = sorted(list(VIDEO_DIR.glob("*.mp4")) + list(AUDIO_DIR.glob("*.mp3")))
@@ -738,7 +768,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--only",
         nargs="+",
-        choices=["all", "images", "videos", "audio", "audit"],
+        choices=["all", "images", "ecosystem", "videos", "audio", "audit"],
         default=["all"],
         help="Pipeline stages to execute (default: all).",
     )

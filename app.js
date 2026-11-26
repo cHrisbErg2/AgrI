@@ -10,33 +10,18 @@
 (function () {
   "use strict";
 
-  var TRACKS = {
-    wind: {
-      label: "Canola & Wheat Wind",
-      src: "./assets/audio/prairie-dawn-wind.mp3"
-    },
-    rain: {
-      label: "Gentle Rain on Loam",
-      src: "./assets/audio/prairie-gentle-rain.mp3"
-    }
-  };
+  var FIELD_AUDIO_SRC = "./assets/audio/prairie-dawn-wind.mp3";
+  var TARGET_VOLUME = 0.55;
 
   function initFieldAudio() {
     var audioEl = document.getElementById("field-audio-player");
     var toggleBtn = document.getElementById("field-audio-toggle");
-    var statusText = document.getElementById("field-audio-status");
-    var volumeSlider = document.getElementById("field-audio-volume");
-    var trackButtons = Array.prototype.slice.call(
-      document.querySelectorAll("[data-audio-track]")
-    );
 
-    if (!audioEl || !toggleBtn || !volumeSlider) return;
+    if (!audioEl || !toggleBtn) return;
 
-    var activeTrackKey = "wind";
     var isPlaying = false;
     var fadeTimer = null;
     var playbackSeq = 0;
-    var targetVolume = Number(volumeSlider.value || 55) / 100;
 
     audioEl.volume = 0;
     audioEl.muted = true;
@@ -71,31 +56,14 @@
 
     function updateUiState() {
       toggleBtn.setAttribute("aria-pressed", isPlaying ? "true" : "false");
-      var labelSpan = toggleBtn.querySelector("[data-audio-toggle-label]");
-      if (labelSpan) {
-        labelSpan.textContent = isPlaying
-          ? "Pause Prairie Field"
-          : "Listen to the Prairie Field";
-      }
-      if (statusText) {
-        statusText.textContent = isPlaying
-          ? "Playing: " + TRACKS[activeTrackKey].label
-          : "Muted by default · Click to listen";
-      }
-      trackButtons.forEach(function (btn) {
-        var isCurrent = btn.getAttribute("data-audio-track") === activeTrackKey;
-        btn.setAttribute("aria-pressed", isCurrent ? "true" : "false");
-      });
     }
 
-    function playActiveTrack() {
-      var track = TRACKS[activeTrackKey];
-      if (!track) return;
+    function playAudio() {
       playbackSeq += 1;
       var seq = playbackSeq;
       clearFade();
-      if (audioEl.getAttribute("src") !== track.src) {
-        audioEl.setAttribute("src", track.src);
+      if (audioEl.getAttribute("src") !== FIELD_AUDIO_SRC) {
+        audioEl.setAttribute("src", FIELD_AUDIO_SRC);
       }
       audioEl.muted = false;
       audioEl.volume = 0;
@@ -107,7 +75,7 @@
           .then(function () {
             if (seq !== playbackSeq) return;
             isPlaying = true;
-            fadeVolumeTo(targetVolume, seq);
+            fadeVolumeTo(TARGET_VOLUME, seq);
             updateUiState();
           })
           .catch(function () {
@@ -117,7 +85,7 @@
             updateUiState();
           });
       } else {
-        fadeVolumeTo(targetVolume, seq);
+        fadeVolumeTo(TARGET_VOLUME, seq);
       }
     }
 
@@ -137,36 +105,7 @@
       if (isPlaying) {
         pauseAudio();
       } else {
-        playActiveTrack();
-      }
-    });
-
-    trackButtons.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var nextKey = btn.getAttribute("data-audio-track");
-        if (!nextKey || !TRACKS[nextKey] || nextKey === activeTrackKey) return;
-        activeTrackKey = nextKey;
-        if (isPlaying) {
-          playbackSeq += 1;
-          var seq = playbackSeq;
-          updateUiState();
-          fadeVolumeTo(0, seq, function () {
-            if (seq !== playbackSeq) return;
-            audioEl.setAttribute("src", TRACKS[activeTrackKey].src);
-            playActiveTrack();
-          });
-        } else {
-          audioEl.setAttribute("src", TRACKS[activeTrackKey].src);
-          updateUiState();
-        }
-      });
-    });
-
-    volumeSlider.addEventListener("input", function () {
-      targetVolume = Math.max(0, Math.min(1, Number(volumeSlider.value) / 100));
-      if (isPlaying) {
-        clearFade();
-        audioEl.volume = targetVolume;
+        playAudio();
       }
     });
 
@@ -350,7 +289,7 @@
 
 /* Anatomy Isometric Bench Controller */
 (() => {
-  const P = {"origin":[340,218.19253776515754],"scale":1.1893826342000224,"azimuth":42,"elevation":31};
+  const P = {"origin":[370,233.0716495341875],"scale":1.1446183685551778,"azimuth":42,"elevation":33};
   const DEG = Math.PI / 180;
   const RADIANS = Math.PI / 180;
   const UNIT = Math.sqrt(1.6);
@@ -370,7 +309,6 @@
   const fine = (v) => Math.round(v * 100) / 100;
   const pathOf = (pts, closed = false) =>
     pts.length ? pts.map(([x, y], i) => (i ? "L" : "M") + tenth(x) + " " + tenth(y)).join("") + (closed ? "Z" : "") : "";
-  const lineOnTop = (a, b, z) => pathOf([iso([a[0], a[1], z]), iso([b[0], b[1], z])]);
   const segment = (a, b) => pathOf([iso(a), iso(b)]);
   const axisVec = ([dx, dy, dz]) => {
     const o = iso([0, 0, 0]);
@@ -384,20 +322,13 @@
   };
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
-  const PROBE_STROKE = 14;
-  const VANE_C = [-74,-50];
-  const VANE_TOP_Z = 71;
-  const DIAL_C = [2,-12];
-  const DIAL_R = 19.5;
-  const DIAL_TOP = 63.5;
-  const KNOB_SPREAD = [-10,20];
-  const KNOB_DRYNESS = [22,20];
-  const LOCKBOX_TOP = 44;
-  const LEVER_Y = -4;
-  const LEVER_Z = 37;
-  const LEVER_REST_X = 119;
+  const MAST_C = [126,26];
+  const MAST_TOP_Z = 60;
+  const LEVER_Y = -74;
+  const LEVER_Z = 29;
+  const LEVER_REST_X = -70;
   const LEVER_PULL_X = 7;
-  const TRAY_STROKE = 26;
+  const BRIEF_STROKE = 20;
 
   function coilPaths(from, to, center, radius, turns) {
     const count = Math.max(1, Math.round(turns * 16));
@@ -426,7 +357,7 @@
 
   function renderLeverInner(leverEl, coilBackEl, coilFrontEl, gateShare) {
     const shiftX = LEVER_PULL_X * gateShare;
-    const c = coilPaths(109.2, LEVER_REST_X - 2.8 + shiftX, [LEVER_Y, LEVER_Z], 2.5, 4.5);
+    const c = coilPaths(-76.0, LEVER_REST_X - 2.6 + shiftX, [LEVER_Y, LEVER_Z], 2.3, 4.0);
     if (coilBackEl) {
       const p = coilBackEl.querySelector("path.iso-line");
       if (p) p.setAttribute("d", c.back);
@@ -453,13 +384,12 @@
     const svg = root.querySelector("svg.iso-svg");
     const stage = root.querySelector(".iso-stage") || svg;
     const readoutEl = root.querySelector("[data-readout]");
-    const probeEl = svg?.querySelector('[data-part="probe-rod"]');
     const vaneEl = svg?.querySelector('[data-part="wind-vane"]');
-    const linkPinEl = svg?.querySelector('[data-part="link-pin"]');
-    const knobSpreadEl = svg?.querySelector('[data-part="knob-spread"]');
-    const knobDrynessEl = svg?.querySelector('[data-part="knob-dryness"]');
-    const sectorEl = svg?.querySelector('[data-part="uncertainty-sector"]');
-    const needleEl = svg?.querySelector('[data-part="dial-needle"]');
+    const bridgeEl = svg?.querySelector('[data-part="link-bridge"]');
+    const cloudEl = svg?.querySelector('[data-part="cloud-node"]');
+    const screenBandEl = svg?.querySelector('[data-part="screen-band"]');
+    const screenBarEl = svg?.querySelector('[data-part="screen-bar"]');
+    const screenTextEl = svg?.querySelector('[data-part="screen-readout"]');
     const leverEl = svg?.querySelector('[data-part="gate-lever"]');
     const coilBackEl = svg?.querySelector('[data-part="gate-coil-back"]');
     const coilFrontEl = svg?.querySelector('[data-part="gate-coil-front-wrap"]');
@@ -482,42 +412,16 @@
     const target = { spread: 12, dryness: 38, link: 0, gate: 0 };
     const state = { spread: 12, dryness: 38, link: 0, gate: 0, vaneDeg: -25, gateVel: 0 };
 
-    function sectorD(centerDeg, spreadDeg) {
-      const [cx, cy] = DIAL_C;
-      const rIn = 2.4, rOut = DIAL_R - 3.2, steps = 18;
-      const a0 = (centerDeg - spreadDeg) * DEG, a1 = (centerDeg + spreadDeg) * DEG;
-      const pts = [];
-      for (let i = 0; i <= steps; i++) {
-        const a = a0 + ((a1 - a0) * i) / steps;
-        pts.push(iso([cx + Math.sin(a) * rOut, cy - Math.cos(a) * rOut, DIAL_TOP + 0.1]));
-      }
-      for (let i = steps; i >= 0; i--) {
-        const a = a0 + ((a1 - a0) * i) / steps;
-        pts.push(iso([cx + Math.sin(a) * rIn, cy - Math.cos(a) * rIn, DIAL_TOP + 0.1]));
-      }
-      return pathOf(pts, true);
-    }
-
-    function needleD(deg) {
-      const [cx, cy] = DIAL_C;
-      const a = deg * DEG;
-      return lineOnTop(
-        [cx - Math.sin(a) * 3.4, cy + Math.cos(a) * 3.4],
-        [cx + Math.sin(a) * (DIAL_R - 3.8), cy - Math.cos(a) * (DIAL_R - 3.8)],
-        DIAL_TOP + 0.25,
-      );
-    }
-
     function updateVane(deg) {
       if (!vaneEl) return;
       const rad = deg * DEG;
-      const cx = VANE_C[0], cy = VANE_C[1];
+      const cx = MAST_C[0], cy = MAST_C[1], z = MAST_TOP_Z + 5.2;
       const dx = Math.cos(rad), dy = Math.sin(rad);
-      const nose = [cx + dx * 10, cy + dy * 10, VANE_TOP_Z];
-      const tail = [cx - dx * 12, cy - dy * 12, VANE_TOP_Z];
-      const finTop = [cx - dx * 12, cy - dy * 12, VANE_TOP_Z + 5.5];
-      const finIn = [cx - dx * 6, cy - dy * 6, VANE_TOP_Z];
-      const finInTop = [cx - dx * 6, cy - dy * 6, VANE_TOP_Z + 3.2];
+      const nose = [cx + dx * 9, cy + dy * 9, z];
+      const tail = [cx - dx * 10, cy - dy * 10, z];
+      const finTop = [cx - dx * 10, cy - dy * 10, z + 4.5];
+      const finIn = [cx - dx * 4.5, cy - dy * 4.5, z];
+      const finInTop = [cx - dx * 4.5, cy - dy * 4.5, z + 2.6];
       const finD = pathOf([tail, finTop, finInTop, finIn].map(iso), true);
       const paths = vaneEl.querySelectorAll("path");
       const dots = vaneEl.querySelectorAll("circle");
@@ -537,47 +441,45 @@
     function draw() {
       const vwc = 40 - (state.dryness / 100) * 26;
       const effectiveSpread = Math.max(2.5, state.spread - state.link * 2.5);
-      const probeDz = clamp(((vwc - 14) / 26) * PROBE_STROKE, 0, PROBE_STROKE);
-      if (probeEl) {
-        const [dx, dy] = axisVec([0, 0, probeDz]);
-        probeEl.setAttribute("transform", "translate(" + fine(dx) + " " + fine(dy) + ")");
-        holdStill(probeEl, [dx, dy]);
-      }
 
-      const dialDeg = -120 + (state.dryness / 100) * 240;
-      const sectorHalfDeg = (effectiveSpread / 24) * 44;
-      if (sectorEl) sectorEl.setAttribute("d", sectorD(dialDeg, sectorHalfDeg));
-      if (needleEl) needleEl.setAttribute("d", needleD(dialDeg));
+      // Update Desktop Monitor screen bar, uncertainty band, and readout text
+      const barX0 = -33, barW = 32;
+      const vwcShare = clamp((vwc - 10) / 35, 0.08, 0.95);
+      const halfBand = clamp((effectiveSpread / 24) * 8.5, 1.2, 8.5);
+      const barCenter = barX0 + barW * vwcShare;
+      const bandX0 = Math.max(barX0, barCenter - halfBand);
+      const bandX1 = Math.min(barX0 + barW, barCenter + halfBand);
+      if (screenBandEl) screenBandEl.setAttribute("d", pathOf([[bandX0, -28.5], [bandX1, -28.5], [bandX1, -21.5], [bandX0, -21.5]], true));
+      if (screenBarEl) screenBarEl.setAttribute("d", pathOf([[barCenter - 0.9, -29.5], [barCenter + 0.9, -29.5], [barCenter + 0.9, -20.5], [barCenter - 0.9, -20.5]], true));
+      if (screenTextEl) screenTextEl.textContent = Math.round(vwc) + "% ±" + Math.round(effectiveSpread) + "%";
 
-      if (knobSpreadEl) {
-        const deg = -90 + ((state.spread - 4) / 20) * 180;
-        knobSpreadEl.setAttribute("d", lineOnTop(KNOB_SPREAD, [KNOB_SPREAD[0] + Math.cos(deg * DEG) * 5.0, KNOB_SPREAD[1] + Math.sin(deg * DEG) * 5.0], LOCKBOX_TOP + 7.2));
-      }
-      if (knobDrynessEl) {
-        const deg = -90 + (state.dryness / 100) * 180;
-        knobDrynessEl.setAttribute("d", lineOnTop(KNOB_DRYNESS, [KNOB_DRYNESS[0] + Math.cos(deg * DEG) * 5.0, KNOB_DRYNESS[1] + Math.sin(deg * DEG) * 5.0], LOCKBOX_TOP + 7.2));
-      }
-
-      if (linkPinEl) {
-        const [lx, ly] = axisVec([0, 0, state.link * 4.5]);
-        linkPinEl.setAttribute("transform", "translate(" + fine(lx) + " " + fine(ly) + ")");
-        const solid = linkPinEl.querySelector(".iso-solid");
+      // Internet connectivity bridge (retracted on bridge-a when Offline; slides -12 along -y to close onto bridge-b when Synced)
+      if (bridgeEl) {
+        const [bx, by] = axisVec([0, state.link * -12.0, 0]);
+        bridgeEl.setAttribute("transform", "translate(" + fine(bx) + " " + fine(by) + ")");
+        const solid = bridgeEl.querySelector(".iso-solid");
         if (solid) {
           if (state.link > 0.5) solid.setAttribute("data-lit", "");
           else solid.removeAttribute("data-lit");
         }
       }
+      if (cloudEl) {
+        cloudEl.querySelectorAll(".iso-solid").forEach((s) => {
+          if (state.link > 0.5) s.setAttribute("data-lit", "");
+          else s.removeAttribute("data-lit");
+        });
+      }
 
       updateVane(state.vaneDeg);
       renderLeverInner(leverEl, coilBackEl, coilFrontEl, state.gate);
       if (trayEl) {
-        const [tx, ty] = axisVec([0, TRAY_STROKE * state.gate, 0]);
+        const [tx, ty] = axisVec([0, BRIEF_STROKE * state.gate, 0]);
         trayEl.setAttribute("transform", "translate(" + fine(tx) + " " + fine(ty) + ")");
         holdStill(trayEl, [tx, ty]);
       }
 
       const linkWord = state.link > 0.5 ? "synced" : "local-only";
-      const gateWord = state.gate > 0.5 ? "brief open" : "locked";
+      const gateWord = state.gate > 0.5 ? "brief shared" : "locked";
       const text = vwc.toFixed(0) + "% VWC ±" + effectiveSpread.toFixed(0) + "% · " + linkWord + " · " + gateWord;
       if (readoutEl && readoutEl.textContent !== text) readoutEl.textContent = text;
     }
@@ -588,19 +490,19 @@
       if (linkBtn) {
         linkBtn.setAttribute("aria-pressed", target.link > 0.5 ? "true" : "false");
         const label = linkBtn.querySelector("[data-control-label]");
-        if (label) label.textContent = target.link > 0.5 ? "Rural Link: Synced" : "Rural Link: Offline (Local Only)";
+        if (label) label.textContent = target.link > 0.5 ? "Rural Link: Synced" : "Rural Link: Offline On-Farm";
       }
       if (gateBtn) {
         gateBtn.setAttribute("aria-pressed", target.gate > 0.5 ? "true" : "false");
         const label = gateBtn.querySelector("[data-control-label]");
-        if (label) label.textContent = target.gate > 0.5 ? "Brief Gate: Pulled (7-Day Brief Open)" : "Pull Farmer Advisor Gate";
+        if (label) label.textContent = target.gate > 0.5 ? "Advisor Share: 7-Day Brief Open" : "Farmer Advisor Share: Locked";
       }
       if (stage) {
         const vwc = 40 - (target.dryness / 100) * 26;
         stage.setAttribute("aria-valuenow", String(Math.round(target.dryness)));
         stage.setAttribute(
           "aria-valuetext",
-          "Estimated moisture " + vwc.toFixed(0) + " percent, uncertainty spread " + target.spread + " percent, link " + (target.link > 0.5 ? "synced" : "offline local only") + ", advisor gate " + (target.gate > 0.5 ? "open" : "closed"),
+          "Estimated moisture " + vwc.toFixed(0) + " percent, calibration uncertainty " + target.spread + " percent, rural link " + (target.link > 0.5 ? "synced" : "offline on-farm") + ", advisor share " + (target.gate > 0.5 ? "open" : "locked"),
         );
       }
     }
@@ -661,7 +563,7 @@
         }
       }
 
-      const wantVane = -30 + state.dryness * 1.4 + (touring ? Math.sin(clock * 1.5) * 14 : 0);
+      const wantVane = -25 + state.dryness * 1.4 + (touring ? Math.sin(clock * 1.5) * 14 : 0);
       state.vaneDeg = follow(state.vaneDeg, wantVane, 0.35);
 
       draw();
@@ -709,18 +611,10 @@
       }, 4200);
     }
 
-    if (spreadInput) {
-      spreadInput.addEventListener("input", () => userAct(() => { target.spread = clamp(Number(spreadInput.value), 4, 24); }));
-    }
-    if (drynessInput) {
-      drynessInput.addEventListener("input", () => userAct(() => { target.dryness = clamp(Number(drynessInput.value), 0, 100); }));
-    }
-    if (linkBtn) {
-      linkBtn.addEventListener("click", () => userAct(() => { target.link = target.link > 0.5 ? 0 : 1; }));
-    }
-    if (gateBtn) {
-      gateBtn.addEventListener("click", () => userAct(() => { target.gate = target.gate > 0.5 ? 0 : 1; }));
-    }
+    if (spreadInput) spreadInput.addEventListener("input", () => userAct(() => { target.spread = clamp(Number(spreadInput.value), 4, 24); }));
+    if (drynessInput) drynessInput.addEventListener("input", () => userAct(() => { target.dryness = clamp(Number(drynessInput.value), 0, 100); }));
+    if (linkBtn) linkBtn.addEventListener("click", () => userAct(() => { target.link = target.link > 0.5 ? 0 : 1; }));
+    if (gateBtn) gateBtn.addEventListener("click", () => userAct(() => { target.gate = target.gate > 0.5 ? 0 : 1; }));
 
     if (stage) {
       stage.addEventListener("keydown", (e) => {
@@ -738,9 +632,7 @@
           userAct(() => { target.spread = 12; target.dryness = 38; target.link = 0; target.gate = 0; });
         }
       });
-      stage.addEventListener("pointerdown", () => {
-        userAct(() => { target.gate = target.gate > 0.5 ? 0 : 1; });
-      });
+      stage.addEventListener("pointerdown", () => userAct(() => { target.gate = target.gate > 0.5 ? 0 : 1; }));
     }
 
     if ("IntersectionObserver" in window) {
