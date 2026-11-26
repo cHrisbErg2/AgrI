@@ -1,0 +1,150 @@
+{
+  "generated_at_utc": "2026-11-26T09:38:27Z",
+  "transcribe_model": "gemini-3.5-transcribe",
+  "acoustic_audit_model": "gemini-4-hydrogen",
+  "all_passed": true,
+  "assets": [
+    {
+      "file": "site/assets/audio/prairie-dawn-wind.mp3",
+      "bytes": 420092,
+      "transcribe_model": "gemini-3.5-transcribe",
+      "transcribe_input_source": "prairie-dawn-wind.mp3",
+      "transcript_raw": "",
+      "spoken_word_count": 0,
+      "acoustic_audit_model": "gemini-4-hydrogen",
+      "acoustic_audit": {
+        "has_human_speech": false,
+        "has_singing": false,
+        "has_music": false,
+        "detected_sounds": "Steady rain or running water ambiance and bird chirping."
+      },
+      "passed_zero_voice_and_music": true
+    },
+    {
+      "file": "site/assets/audio/prairie-gentle-rain.mp3",
+      "bytes": 420092,
+      "transcribe_model": "gemini-3.5-transcribe",
+      "transcribe_input_source": "prairie-gentle-rain.mp3",
+      "transcript_raw": "",
+      "spoken_word_count": 0,
+      "acoustic_audit_model": "gemini-4-hydrogen",
+      "acoustic_audit": {
+        "has_human_speech": false,
+        "has_singing": false,
+        "has_music": false,
+        "detected_sounds": "heavy rain and water droplets hitting surfaces"
+      },
+      "passed_zero_voice_and_music": true
+    },
+    {
+      "file": "site/assets/video/loop-canola-wind.mp4",
+      "bytes": 5852321,
+      "transcribe_model": "gemini-3.5-transcribe",
+      "transcribe_input_source": "extracted_audio_of:loop-canola-wind.mp4",
+      "transcript_raw": "",
+      "spoken_word_count": 0,
+      "acoustic_audit_model": "gemini-4-hydrogen",
+      "acoustic_audit": {
+        "has_human_speech": false,
+        "has_singing": false,
+        "has_music": false,
+        "detected_sounds": "Gentle wind blowing and birds chirping outdoors."
+      },
+      "passed_zero_voice_and_music": true
+    },
+    {
+      "file": "site/assets/video/loop-morning-loam.mp4",
+      "bytes": 4534992,
+      "transcribe_model": "gemini-3.5-transcribe",
+      "transcribe_input_source": "extracted_audio_of:loop-morning-loam.mp4",
+      "transcript_raw": "",
+      "spoken_word_count": 0,
+      "acoustic_audit_model": "gemini-4-hydrogen",
+      "acoustic_audit": {
+        "has_human_speech": false,
+        "has_singing": false,
+        "has_music": false,
+        "detected_sounds": "Rain falling and water droplets hitting the ground and plants."
+      },
+      "passed_zero_voice_and_music": true
+    }
+  ],
+  "images": [
+    {
+      "file": "site/assets/images/hero-prairie-dawn.jpg",
+      "bytes": 330718
+    },
+    {
+      "file": "site/assets/images/hero-prairie-dawn.webp",
+      "bytes": 281996
+    },
+    {
+      "file": "site/assets/images/season-soil-profile.jpg",
+      "bytes": 331425
+    },
+    {
+      "file": "site/assets/images/season-soil-profile.webp",
+      "bytes": 336224
+    },
+    {
+      "file": "site/assets/images/season-spring-thaw.jpg",
+      "bytes": 324759
+    },
+    {
+      "file": "site/assets/images/season-spring-thaw.webp",
+      "bytes": 337528
+    },
+    {
+      "file": "site/assets/images/season-summer-canopy.jpg",
+      "bytes": 336588
+    },
+    {
+      "file": "site/assets/images/season-summer-canopy.webp",
+      "bytes": 337328
+    }
+  ],
+  "videos": [
+    {
+      "file": "site/assets/video/loop-canola-wind.mp4",
+      "duration_s": 10.03,
+      "width": 1920,
+      "height": 1080,
+      "audio_codec": "aac (LC) (mp4a / 0x6134706D)",
+      "audio_sample_rate_hz": 48000,
+      "audio_channels": "stereo",
+      "bytes": 5852321
+    },
+    {
+      "file": "site/assets/video/loop-morning-loam.mp4",
+      "duration_s": 10.03,
+      "width": 1920,
+      "height": 1080,
+      "audio_codec": "aac (LC) (mp4a / 0x6134706D)",
+      "audio_sample_rate_hz": 48000,
+      "audio_channels": "stereo",
+      "bytes": 4534992
+    }
+  ],
+  "audio": [
+    {
+      "file": "site/assets/audio/prairie-dawn-wind.mp3",
+      "duration_s": 26.19,
+      "width": null,
+      "height": null,
+      "audio_codec": "mp3 (mp3float)",
+      "audio_sample_rate_hz": 44100,
+      "audio_channels": "stereo",
+      "bytes": 420092
+    },
+    {
+      "file": "site/assets/audio/prairie-gentle-rain.mp3",
+      "duration_s": 26.19,
+      "width": null,
+      "height": null,
+      "audio_codec": "mp3 (mp3float)",
+      "audio_sample_rate_hz": 44100,
+      "audio_channels": "stereo",
+      "bytes": 420092
+    }
+  ]
+}
